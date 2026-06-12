@@ -1,0 +1,36 @@
+{% extends "tracker/base.html" %}
+
+{% block content %}
+
+<h1>Welcome 👋</h1>
+
+<p>Manage your expenses easily.</p>
+
+<a
+class="btn btn-primary"
+href="/add/">
+
+Add Expense
+
+</a>
+<br>
+<br>
+<a
+class="btn btn-success"
+href="/expenses/">
+
+View Expenses
+
+</a>
+<br>
+<br>
+<a class="btn btn-info" href="/summary/">
+    View Summary
+</a>
+<br>
+<br>
+<a class="btn btn-success" href="/monthly/">
+    Monthly Summary
+</a>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "tracker/base.html" %}
+
+{% block content %}
+
+<h1>Category Summary 📊</h1>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Total Spent</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for item in data %}
+
+        <tr>
+
+            <td>{{ item.category }}</td>
+            <td>{{ item.total }}</td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="2" class="text-center">
+                No data available
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<a class="btn btn-secondary" href="/">
+    Back Home
+</a>
+
+{% endblock %}
