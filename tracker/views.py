@@ -20,6 +20,7 @@ def add_expense(request):
             expense = form.save(commit=False)
             expense.user = request.user
             expense.save()
+
             return redirect("expenses")
 
     else:

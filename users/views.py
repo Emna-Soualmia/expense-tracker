@@ -1,14 +1,25 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth.forms import UserCreationForm
+from .forms import RegisterForm
+
 
 def register(request):
+
     if request.method == "POST":
-        form = UserCreationForm(request.POST)
+
+        form = RegisterForm(request.POST)
 
         if form.is_valid():
-            user = form.save()
-            return redirect("login")
-    else:
-        form = UserCreationForm()
+            form.save()
 
-    return render(request, "users/register.html", {"form": form})
+            return redirect("/accounts/login/")
+
+    else:
+        form = RegisterForm()
+
+    return render(
+        request,
+        "users/register.html",
+        {
+            "form": form
+        }
+    )
