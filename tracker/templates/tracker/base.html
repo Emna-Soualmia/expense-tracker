@@ -33,6 +33,18 @@ rel="stylesheet">
 {% endblock %}
 
 </div>
+{% if user.is_authenticated %}
+<p>
+Logged in as {{ user.username }}
+</p>
+
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">
+        Logout
+    </button>
+</form>
+{% endif %}
 
 </body>
 
